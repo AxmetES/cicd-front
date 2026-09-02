@@ -71,6 +71,6 @@ jobs:
           script: |
             docker login ghcr.io -u ${{ github.actor }} -p ${{ secrets.GITHUB_TOKEN }}
             docker pull ghcr.io/${{ env.REPO_LC }}:latest
-            docker stop resume-frontend || true
-            docker rm resume-frontend || true
-            docker run -d -p 3000:80 --name resume-frontend ghcr.io/${{ env.REPO_LC }}:latest
+            cd /opt/resume-demo-compose
+            docker compose pull frontend
+            docker compose up -d frontend
