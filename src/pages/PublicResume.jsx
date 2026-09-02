@@ -7,27 +7,47 @@ function PublicResume() {
   const [status, setStatus] = useState('loading')
   const [resume, setResume] = useState(null)
 
+  // useEffect(() => {
+  //   let cancelled = false
+  //
+  //   async function load() {
+  //     setStatus('loading')
+  //     try {
+  //       const data = await apiRequest(`/api/resume/public/${slug}`)
+  //       if (cancelled) return
+  //       setResume(data)
+  //       setStatus('loaded')
+  //     } catch (err) {
+  //       if (cancelled) return
+  //       setStatus(err.status === 404 ? 'not-found' : 'error')
+  //     }
+  //   }
+  //
+  //   load()
+  //   return () => {
+  //     cancelled = true
+  //   }
+  // }, [slug])
   useEffect(() => {
-    let cancelled = false
+    setResume({
+      full_name: "Yerkin Akhmetzhanov",
+      role: "Python Backend Developer / AI Engineer (junior)",
+      description: "Тестовое описание для проверки мобильной вёрстки резюме.",
+      location: "Астана",
+      photo_url: "https://via.placeholder.com/140",
+      experience: [
+        { id: 1, role: "Python Developer", company: "ООО Компания", period: "2023 — 2024", description: "Разработка backend-сервисов" }
+      ],
+      education: [
+        { id: 1, title: "AI Engineering", place: "Outpeer.kz", period: "2025 — н.в.", description: "" }
+      ],
+      projects: [
+        { id: 1, name: "cicd-demo", url: "https://github.com", description: "Учебный проект" }
+      ]
+    })
+    setStatus('loaded')
+  }, [])
 
-    async function load() {
-      setStatus('loading')
-      try {
-        const data = await apiRequest(`/api/resume/public/${slug}`)
-        if (cancelled) return
-        setResume(data)
-        setStatus('loaded')
-      } catch (err) {
-        if (cancelled) return
-        setStatus(err.status === 404 ? 'not-found' : 'error')
-      }
-    }
-
-    load()
-    return () => {
-      cancelled = true
-    }
-  }, [slug])
 
   if (status === 'loading') {
     return <div className="page-message">Загрузка резюме...</div>
