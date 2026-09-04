@@ -68,14 +68,18 @@ function Admin() {
         setProjects(data.projects || [])
         setResumeExists(true)
       } catch (err) {
-        if (err.status === 404) {
-          setResumeExists(false)
-        } else {
-          setLoadError(err.message)
-        }
-      } finally {
-        setLoading(false)
-      }
+              if (err.status === 404) {
+                setResumeExists(false)
+              } else if (err.status === 401) {
+                localStorage.removeItem('token')
+                navigate('/login')
+                return
+              } else {
+                setLoadError(err.message)
+              }
+            } finally {
+              setLoading(false)
+            }
     }
     load()
   }, [])
